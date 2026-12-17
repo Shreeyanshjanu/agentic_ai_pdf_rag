@@ -1,0 +1,26 @@
+[server]
+headless = true
+maxUploadSize = 20
+disconnectedSessionTTL = 60
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#C54B1B"
+backgroundColor = "#FFFCF7"
+secondaryBackgroundColor = "#F5F0E9"
+textColor = "#302A25"
+borderColor = "#DCD4CB"
+orangeColor = "#C54B1B"
+headingFont = "serif"
+headingFontSizes = ["3rem", "1.65rem", "1.3rem"]
+headingFontWeights = [600, 600, 600]
+buttonRadius = "full"
+baseRadius = "1rem"
+showWidgetBorder = true
