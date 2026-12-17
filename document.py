@@ -99,17 +99,17 @@ class PdfIndex:
     def search(self, query: str, limit: int = 8) -> list[Document]:
         scores = self.ranker.get_scores(set(tokens(query)))
         order = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
-        page = re.search(r"\b(?:page|p\.)\s*(\d+)\b", query, re.I)
+        page = re.search(r"\b(?:page|p\.)\s*(\d+)\b", query, re.IGNORECASE)
         if page:
             order.sort(key=lambda i: self.chunks[i].metadata["page"] != int(page[1]))
-        elif re.search(
-            r"summari[sz]|overview|main (?:ideas|points)|key (?:points|takeaways)|what is (?:this|the (?:pdf|document)) about",
-            query,
-            re.I,
-        ) or not any(scores):
+        elif len(order) > limit > 1 and (
+            re.search(
+                r"summari[sz]|overview|main (?:ideas|points)|key (?:points|takeaways)|what is (?:this|the (?:pdf|document)) about",
+                query,
+                re.IGNORECASE,
+            )
+            or not any(scores)
+        ):
             # Sample the whole document instead of just the first pages.
-            if len(order) > limit:
-                order = [
-                    round(i * (len(order) - 1) / (limit - 1)) for i in range(limit)
-                ]
+            order = [round(i * (len(order) - 1) / (limit - 1)) for i in range(limit)]
         return [self.chunks[i] for i in order[:limit]]
